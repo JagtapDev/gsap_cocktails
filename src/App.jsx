@@ -1,13 +1,26 @@
 import gsap from "gsap";
 import {ScrollTrigger , SplitText} from "gsap/all";
+import Navbar from "./Components/Navbar.jsx";
+import Hero from "./Components/Hero.jsx";
+import Cocktails from "./Components/Cocktails.jsx";
+import About from "./Components/About.jsx";
+import Art from "./Components/Art.jsx";
+import Menu from "./Components/Menu.jsx";
+// import Contact from "./Components/Contact.jsx";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const App = () => {
     return (
-        <div className="flex-center h-[100vh]">
-            <h1 className="text-3xl text-amber-500"> Hello, Gsap!</h1>
-        </div>
+      <main>
+          <Navbar />
+          <Hero />
+          <Cocktails />
+          <About/>
+          <Art />
+          <Menu/>
+          {/*<Contact/>*/}
+      </main>
     )
 }
 export default App;

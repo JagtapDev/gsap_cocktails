@@ -1,0 +1,103 @@
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { SplitText } from "gsap/SplitText";
+import { useMediaQuery } from "react-responsive";
+import { useRef } from "react";
+
+const Hero = () => {
+    const videoRef = useRef();
+
+    const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
+
+    useGSAP(() => {
+        const heroSplit = new SplitText(".title", { type: "chars, words" });
+        const paragraphSplit = new SplitText(".subtitle", { type: "lines" });
+
+        heroSplit.chars.forEach((char) => char.classList.add("text-gradient"));
+
+        gsap.from(heroSplit.chars, {
+            yPercent: 100,
+            duration: 1.5,
+            ease: "expo.out",
+            stagger: 0.06,
+        });
+
+        gsap.from(paragraphSplit.lines, {
+            opacity: 0,
+            y: 100,
+            duration: 1,
+            ease: "expo.out",
+            stagger: 0.1,
+            delay: 1,
+        });
+
+        // Example scroll animation for leaves
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: "#hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+            },
+        })
+            .to(".left-leaf", { x: -50, y: -200, rotation: -15, ease: "none" }, 0)
+            .to(".right-leaf", { x: 50, y: 200, rotation: 15, ease: "none" }, 0);
+
+        const startValue = isMobile ? 'top 50%' : 'center 60%';
+        const endValue = isMobile ? ' 120% top' : 'bottom top'
+
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "video",
+                start: startValue,
+                end: endValue,
+                scrub: true,
+                pin : true,
+            }
+        })
+
+        // Animate video timeline
+        videoRef.current.onloadedmetadata = () => {
+            tl .to(videoRef.current, {
+                currentTime: videoRef.current.duration,
+
+            });
+        };
+    }, []);
+
+    return (
+        <>
+            <section id="hero" className="noisy">
+                <h1 className="title">Mojito</h1>
+
+                <img src="/images/hero-left-leaf.png" alt="left-leaf" className="left-leaf" />
+                <img src="/images/footer-right-leaf.png" alt="right-leaf" className="right-leaf" />
+
+                <div className="body">
+                    <div className="content">
+                        <div className="-space-y-5 hidden md:block">
+                            <p> </p>
+                            <p className="subtitle">
+                                A symphony of fresh mint zesty lime and smooth rum
+                            </p>
+                        </div>
+
+                        <div className="view-cocktails">
+                            <p className="subtitle">
+                                Every cocktail in a menu tells a story of timeless recipes.
+                                <br /> What's yours?
+                            </p>
+                            <a href="#cocktails">View Cocktails</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div className="video absolute inset-0">
+                <video ref={videoRef} src="/videos/output.mp4" muted playsInline preload="auto" />
+            </div>
+        </>
+    );
+};
+
+export default Hero;

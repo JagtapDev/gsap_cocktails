@@ -9,10 +9,16 @@ const Menu = () => {
     const contentRef = useRef();
 
     useGSAP(() =>{
-        gsap.fromTo('#title',{opacity :0},{opacity:1, duration:1,});
-        gsap.fromTo('.cocktail img',{opacity :0, xPercent: -100 },{opacity:1, xPercent:0, duration:1, ease:'power1.inOut',});
-        gsap.fromTo('.details h2',{opacity :0 , yPercent : 100 },{ yPercent:0,opacity :100, duration:1, ease:'power1.inOut'})
-        gsap.fromTo('.details p',{opacity :0 , yPercent : 100 },{ yPercent:0, opacity :100,  duration:1, ease:'power1.inOut',})
+        // Guard: only run animations if the DOM elements exist
+        const titleEl = document.querySelector('#title');
+        const cocktailImg = document.querySelector('.cocktail img');
+        const detailsH2 = document.querySelectorAll('.details h2');
+        const detailsP = document.querySelectorAll('.details p');
+
+        if (titleEl) gsap.fromTo('#title',{opacity :0},{opacity:1, duration:1,});
+        if (cocktailImg) gsap.fromTo('.cocktail img',{opacity :0, xPercent: -100 },{opacity:1, xPercent:0, duration:1, ease:'power1.inOut',});
+        if (detailsH2.length) gsap.fromTo('.details h2',{opacity :0 , yPercent : 100 },{ yPercent:0,opacity :1, duration:1, ease:'power1.inOut'});
+        if (detailsP.length) gsap.fromTo('.details p',{opacity :0 , yPercent : 100 },{ yPercent:0, opacity :1,  duration:1, ease:'power1.inOut',})
     },[currentIndex])
 
     const goToSlide = (index) => {
@@ -29,7 +35,7 @@ const Menu = () => {
     const nextCocktail = getCocktailAt(1);
 
     return(
-        <div>
+
             <section id ="menu" aria-labelledby="menu-heading">
                 <img src = "/images/slider-left-leaf.png" alt="left-leaf" id="m-left-leaf" />
                 <img src = "/images/slider-right-leaf.png" alt="right-leaf" id="m-right-leaf" />
@@ -38,11 +44,11 @@ const Menu = () => {
                     Cocktail Menu
                 </h2>
                 <nav className="cocktail-tabs" aria-label="Cocktail Navigation">
-                    {allCocktails .map((cocktail, index) =>{
+                    {allCocktails.map((cocktail, index) =>{
                         const isActive = index === currentIndex;
                         return(
-                            <button key ={cocktail.id} className= {`
-                                 ${isActive ? 'text-white border-white' : 'tet-white/50 border-white/50'}`}
+                            <button key ={cocktail.id} className={`
+                                 ${isActive ? 'text-white border-white' : 'text-white/50 border-white/50'}`}
                                     onClick ={() => goToSlide(index)} >
 
                                 {cocktail.name}
@@ -69,7 +75,7 @@ const Menu = () => {
 
                         </button>
                         <div className="cocktail">
-                            <img src ={currentCocktail.image} className="cbject-contain" alt = " currentCocktails "/>
+                            <img src ={currentCocktail.image} className="object-contain" alt = {currentCocktail.name} />
                         </div>
                         <div className="recipe">
                             <div ref = {contentRef} className="info">
@@ -84,7 +90,7 @@ const Menu = () => {
                     </div>
                 </div>
             </section>
-        </div>
+
     )
 }
 export default Menu;

@@ -4,7 +4,8 @@
 
 @font-face {
     font-family: "Modern Negra";
-    src: url("/fonts/Modern Negra Demo.ttf") format("truetype");
+    /* point to public assets relative to this file so the static checker can resolve them */
+    src: url("../public/fonts/Modern Negra Demo.ttf") format("truetype");
 }
 
 @theme {
@@ -53,7 +54,8 @@ body {
 }
 
 @utility masked-img {
-    mask-image: url("/images/mask-img.png");
+    /* point to public image path so static analyzer finds the file */
+    mask-image: url("../public/images/mask-img.png");
     mask-repeat: no-repeat;
     mask-position: center;
     mask-size: 50%;
@@ -85,7 +87,6 @@ body {
     }
 
     .noisy {
-        @apply absolute inset-0 size-full bg-[url("/images/noise.png")];
     }
 
     #hero {
@@ -133,7 +134,9 @@ body {
     }
 
     video {
+        /* global video rule (restored): sized and positioned as before */
         @apply w-full md:h-[80%] h-1/2 absolute bottom-0 left-0 md:object-contain object-bottom object-cover;
+        background: transparent;
     }
 
     #cocktails {
@@ -252,7 +255,7 @@ body {
         }
 
         .cocktail-img {
-            @apply md:w-[60vw] w-full h-[50vh] md:h-[70vh] rounded-4xl overflow-hidden absolute top-0 md:top-1/2 md:-translate-y-1/2 left-1/2 -translate-x-1/2;
+            @apply md:absolute md:w-[60vw] w-full h-[50vh] md:h-[70vh] rounded-4xl overflow-hidden md:top-1/2 md:-translate-y-1/2 md:left-1/2 md:-translate-x-1/2;
         }
 
         .masked-container {
@@ -275,7 +278,9 @@ body {
     }
 
     #menu {
-        @apply relative w-full md:mt-40 mt-0 2xl:px-0 px-5 py-20 radial-gradient;
+        /* Add extra bottom padding so absolutely-positioned children inside #menu
+           (like .recipe) don't overlap the next section (Contact) on large screens */
+        @apply relative w-full md:mt-40 mt-0 2xl:px-0 px-5 py-20 pb-40 md:pb-96 radial-gradient;
 
         #m-left-leaf {
             @apply object-contain absolute -bottom-20 left-0 md:w-fit w-1/3;

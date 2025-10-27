@@ -6,7 +6,7 @@ import Cocktails from "./Components/Cocktails.jsx";
 import About from "./Components/About.jsx";
 import Art from "./Components/Art.jsx";
 import Menu from "./Components/Menu.jsx";
-// import Contact from "./Components/Contact.jsx";
+import Contact from "./Components/Contact.jsx";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -19,7 +19,8 @@ const App = () => {
           <About/>
           <Art />
           <Menu/>
-          {/*<Contact/>*/}
+          <Contact/>
+
       </main>
     )
 }

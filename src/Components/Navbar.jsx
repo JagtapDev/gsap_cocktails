@@ -5,21 +5,27 @@ import {useGSAP} from "@gsap/react";
 
 const Navbar = () => {
 
-    useGSAP()
-    const navTween = gsap.timeline({
-        scrollTrigger: {
-            trigger: "nav",
-            start: ' bottom top',
-        }
-    })
-    navTween.fromTo("nav",{
-        backgroundColor:'transparent',
-    },{
-        backgroundColor: '#00000050',
-        backdropFilter: 'blur(0px)',
-        ease:'power1 .inOut',
-        duration:1,
-    })
+    // Initialize GSAP animations only when nav exists to avoid "Element not found" warnings
+    useGSAP(() => {
+        const el = document.querySelector('nav');
+        if (!el) return;
+
+        const navTween = gsap.timeline({
+            scrollTrigger: {
+                trigger: el,
+                start: 'bottom top',
+            }
+        });
+
+        navTween.fromTo(el, {
+            backgroundColor: 'transparent',
+        }, {
+            backgroundColor: '#00000050',
+            backdropFilter: 'blur(0px)',
+            ease: 'power1.inOut',
+            duration: 1,
+        });
+    }, []);
 
     return (
         <nav>
